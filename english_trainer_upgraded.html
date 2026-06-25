@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>English Trainer</title>
+
+<div id="achievementsSection">
+
+<div class="card">
+
+<h2>🏆 Достижения</h2>
+
+<div id="achievementsList">
+
+<div class="achievement">
+🥇 Первые 10 слов
+</div>
+
+<div class="achievement">
+🔥 Серия 3 дня
+</div>
+
+<div class="achievement">
+⭐ Уровень 5
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="shopSection" class="section">
+
+<div class="card">
+
+<h2>🛒 Магазин</h2>
+
+<p>💰 Монеты:
+<span id="shopCoins">0</span>
+</p>
+
+<button onclick="buyTheme()">
+🎨 Купить тему (100 монет)
+</button>
+
+</div>
+
+</div>
+
+<style>
+
+.achievement{
+    background:white;
+    padding:12px;
+    margin:8px 0;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    font-weight:bold;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7ff;
+padding:20px;
+color:#1e293b;
+}
+
+.header{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+padding:20px;
+border-radius:20px;
+color:white;
+margin-bottom:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.header h1{
+margin-bottom:10px;
+}
+
+.stats{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.stat{
+background:rgba(255,255,255,.15);
+padding:10px 15px;
+border-radius:12px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:10px;
+margin-bottom:20px;
+}
+
+.menu button{
+width:100%;
+background:#4f46e5;
+}
+
+.section{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+
+button{
+border:none;
+padding:12px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+color:white;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:5px 0;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+#word{
+font-size:42px;
+font-weight:bold;
+margin:15px 0;
+}
+
+max-width:700px{
+
+#word{
+font-size:30px;
+}
+
+.menu{
+grid-template-columns:1fr 1fr;
+}
+
+#statsSection,
+#achievementsSection{
+display:none;
+}
+
+.grammarBtn{
+    background: linear-gradient(135deg,#58cc02,#46a302);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+}
+
+.grammarBtn:hover{
+    transform:scale(1.05);
+}
+
+.lessonBtn{
+    background: linear-gradient(135deg,#1cb0f6,#1899d6);
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+}
+
+.lessonBtn:hover{
+    transform:scale(1.05);
+}
+
+.xpBar{
+    width:100%;
+    height:20px;
+    background:#e5e5e5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.xpFill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(
+        90deg,
+        #58cc02,
+        #89e219
+    );
+    transition:0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+	<div class="header">
+
+<h1>🇬🇧 English Trainer</h1>
+
+<div class="stats">
+
+<div class="xpBar">
+    <div id="xpFill" class="xpFill"></div>
+</div>
+
+<div class="stat">
+⭐ Уровень
+<span id="levelText">1</span>
+</div>
+
+<div class="stat">
+⚡ XP
+<span id="xpText">0</span>
+</div>
+
+<div class="stat">
+🔥 Серия
+<span id="streakText">1</span>
+</div>
+
+<div class="stat">
+💰 Монеты
+<span id="coinsText">0</span>
+</div>
+
+</div>
+
+</div>
+
+<h1>English Trainer</h1>
+
+<div class="menu">
+
+<button onclick="openTab('words')">
+📚 Слова
+</button>
+
+<button onclick="openTab('lessons')">
+📘 Уроки
+</button>
+
+<button onclick="openTab('grammar')">
+📖 Грамматика
+</button>
+
+<button onclick="openTab('quiz')">
+🎯 Тесты
+</button>
+
+<button onclick="openTab('stats')">
+📊 Профиль
+</button>
+
+<button onclick="openTab('shop')">
+🛒 Магазин
+</button>
+
+<button onclick="openTab('achievements')">
+🏆 Достижения
+</button>
+
+</div>
+
+<button
+style="background:#111827;"
+onclick="toggleTheme()">
+🌙 Тёмная тема
+</button>
+
+<p id="scoreText">
+🏆 Баллы: 0
+</p>
+
+<div class="card">
+
+<h3>⭐ Уровень <span id="levelText">1</span></h3>
+
+<p>XP: <span id="xpText">0</span></p>
+
+<p>🔥 Серия: <span id="streakText">0</span></p>
+
+</div>
+
+<p id="levelText">
+⭐ Уровень: 1
+</p>
+
+<p id="xpText">
+⚡ XP: 0 / 100
+</p>
+
+<p id="streakText">
+🔥 Серия: 0 дней
+</p>
+
+<button
+style="background:#f59e0b;"
+onclick="showGrammar('present')">
+Грамматика
+</button>
+
+<div class="topics">
+
+<button class="grammarBtn"
+onclick="startPresentSimpleQuiz()">
+Present Simple
+</button>
+
+<button class="grammarBtn"
+onclick="startPastSimpleQuiz()">
+Past Simple
+</button>
+
+<button class="grammarBtn"
+onclick="startFutureSimpleQuiz()">
+Future Simple
+</button>
+
+<button onclick="showGrammar('articles')">
+Articles
+</button>
+
+<button onclick="showGrammar('continuous')">
+Present Continuous
+</button>
+
+<button onclick="showGrammar('perfect')">
+Present Perfect
+</button>
+
+<button onclick="showGrammar('prepositions')">
+Prepositions
+</button>
+
+<button onclick="showGrammar('modal')">
+Modal Verbs
+</button>
+
+<button
+style="background:#10b981;"
+onclick="startPresentSimpleQuiz()">
+🎯 Тест Present Simple
+</button>
+
+<div id="grammarSection">
+
+<div id="grammarBox"></div>
+
+</div>
+
+<div id="statsSection">
+
+<div class="card">
+
+<h2>📊 Статистика</h2>
+
+<p>Всего слов:
+<span id="totalStats">0</span>
+</p>
+
+<p>Выучено:
+<span id="learnedStats">0</span>
+</p>
+
+<p>Трудных:
+<span id="hardStats">0</span>
+</p>
+
+<p>Знаю:
+<span id="knowStats">0</span>
+</p>
+
+<p>Не знаю:
+<span id="dontStats">0</span>
+</p>
+
+</div>
+
+</div>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('travel')">
+✈️ Урок: Путешествия
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('home')">
+🏠 Урок: Дом
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('work')">
+💼 Урок: Работа
+</button>
+
+<button
+style="background:#10b981;"
+onclick="startLessonQuiz()">
+🎯 Тест урока
+</button>
+
+<button
+style="background:#2563eb;"
+onclick="showLesson()">
+📘 Открыть урок
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('travel')">
+🤖 Создать урок
+</button>
+
+
+<h2>Добавить слово</h2>
+
+<input id="newEnglish"
+placeholder="English">
+
+<input id="newRussian"
+placeholder="Русский">
+
+<button
+style="background:#ff9800;"
+onclick="addWord()">
+Добавить слово
+</button>
+
+<div id="progressContainer">
+
+<div id="progressBar"></div>
+
+</div>
+
+<p id="progressText">
+Прогресс: 0%
+</p>
+
+<div id="lessonsSection">
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('travel')">
+✈️ Урок: Путешествия
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('home')">
+🏠 Урок: Дом
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="createLesson('work')">
+💼 Урок: Работа
+</button>
+
+<button
+style="background:#2563eb;"
+onclick="showLesson()">
+📘 Открыть урок
+</button>
+
+<button
+style="background:#10b981;"
+onclick="startLessonQuiz()">
+🎯 Тест урока
+</button>
+
+<div id="lessonCard"></div>
+
+<button class="lessonBtn"
+onclick="prevLesson()">
+⬅ Назад
+</button>
+
+<button class="lessonBtn"
+onclick="nextLesson()">
+➡ Далее
+</button>
+
+<div id="lessonQuiz"></div>
+
+</div>
+
+<div id="wordsSection">
+
+    <div id="lessonCard">
+
+</div>
+
+<div id="wordsSection">
+
+<div id="lessonCard"></div>
+
+<button onclick="prevLesson()">
+⬅️ Назад
+</button>
+
+<button onclick="nextLesson()">
+➡️ Следующее
+</button>
+
+<div class="card">
+
+<h2>Слово</h2>
+
+<p id="word"></p>
+
+<button
+style="background:#3b82f6;"
+onclick="showTranslation()">
+Показать перевод
+</button>
+
+<button
+style="background:#06b6d4;"
+onclick="speakWord()">
+🔊 Произнести
+</button>
+
+<button
+style="background:#e11d48;"
+onclick="startQuiz()">
+🎮 Викторина
+</button>
+
+<button
+style="background:#dc2626;"
+onclick="repeatHardWords()">
+📚 Трудные слова
+</button>
+
+<button onclick="clearHardWords()" class="clear-btn">
+🗑 Очистить трудные
+</button>
+
+<button
+style="background:#111827;"
+onclick="resetProgress()">
+♻️ Сбросить прогресс
+</button>
+
+<button
+style="background:#8b5cf6;"
+onclick="nextWord()">
+Следующее слово
+</button>
+
+<button
+style="background:#22c55e;"
+onclick="knowWord()">
+Знаю
+</button>
+
+<button
+style="background:#ef4444;"
+onclick="dontKnowWord()">
+Не знаю
+</button>
+
+<p>Знаю: <span id="knowCount">0</span></p>
+
+<p>Не знаю: <span id="dontKnowCount">0</span></p>
+
+<p>
+Трудные слова:
+<span id="hardWordsCount">0</span>
+</p>
+
+<p id="translation"></p>
+
+<div id="quizSection">
+
+<div id="quizBox"></div>
+
+<div id="lessonQuiz"></div>
+
+<div id="lessonCard"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let grammarQuestions = [];
+let grammarIndex = 0;
+
+let learnedWords = [];
+
+let coins =
+Number(localStorage.getItem("coins")) || 0;
+
+let xp =
+Number(localStorage.getItem("xp")) || 0;
+
+let level =
+Number(localStorage.getItem("level")) || 1;
+
+let lastVisit =
+localStorage.getItem("lastVisit") || "";
+
+let streak =
+Number(localStorage.getItem("streak")) || 0;
+
+let savedLearned =
+localStorage.getItem("learnedWords");
+
+if(savedLearned){
+    learnedWords = JSON.parse(savedLearned);
+}
+
+let words = [
+    {
+        english: "achieve",
+        russian: "достигать"
+    },
+    {
+        english: "improve",
+        russian: "улучшать"
+    },
+    {
+        english: "learn",
+        russian: "учить"
+    }
+];
+
+let savedWords =
+localStorage.getItem("englishWords");
+
+if(savedWords){
+    words = JSON.parse(savedWords);
+}
+
+let current = 0;
+let totalWords = words.length
+let know = 0;
+let dontKnow = 0;
+let hardWords = [];
+
+let savedHardWords =
+localStorage.getItem("hardWords");
+
+if(savedHardWords){
+    hardWords = JSON.parse(savedHardWords);
+}
+
+let savedKnow =
+localStorage.getItem("know");
+
+if(savedKnow){
+    know = Number(savedKnow);
+}
+
+let savedDontKnow =
+localStorage.getItem("dontKnow");
+
+if(savedDontKnow){
+    dontKnow = Number(savedDontKnow);
+}
+
+function showTranslation() {
+
+    if (!words.length) {
+        document.getElementById("translation").innerHTML =
+        "Нет слов";
+        return;
+    }
+
+    document.getElementById("translation").innerHTML =
+    words[current].russian;
+}
+
+function nextWord() {
+
+    if (!words.length) {
+        document.getElementById("word").innerHTML =
+        "Нет слов";
+        return;
+    }
+
+    current++;
+
+    if (current >= words.length) {
+        current = 0;
+    }
+
+    document.getElementById("word").innerHTML =
+    words[current].english;
+
+    document.getElementById("translation").innerHTML =
+    "";
+}
+
+
+function knowWord() {
+
+
+    if(words.length === 0){
+        return;
+}
+
+    know++; addXP(5);
+
+    xp += 5;
+
+localStorage.setItem("xp", xp);
+
+updateGameStats();
+
+    coins += 1;
+updateCoins();
+
+    document.getElementById("knowCount").innerHTML =
+    know;
+
+localStorage.setItem("know", know);
+
+   learnedWords.push(words[current]);
+
+localStorage.setItem(
+    "learnedWords",
+    JSON.stringify(learnedWords)
+);
+
+localStorage.setItem(
+    "englishWords",
+    JSON.stringify(words)
+);
+
+updateProgress();
+
+document.getElementById("word").innerHTML =
+words[current].english;
+
+    if(current >= words.length){
+        current = 0;
+    }
+
+    document.getElementById("word").innerHTML =
+    words[current].english;
+
+    document.getElementById("translation").innerHTML =
+    "";
+}
+
+function dontKnowWord() {
+
+
+    if(words.length === 0){
+        return;   
+}
+
+    dontKnow++;
+
+    document.getElementById("dontKnowCount").innerHTML =
+    dontKnow;
+
+document.getElementById("hardWordsCount").innerHTML =
+hardWords.length;
+
+localStorage.setItem("dontKnow", dontKnow);
+
+hardWords.push(words[current]);
+
+document.getElementById("hardWordsCount").innerHTML =
+hardWords.length;
+
+localStorage.setItem(
+    "hardWords",
+    JSON.stringify(hardWords)
+);
+
+    nextWord();
+}
+
+function updateProgress() {
+
+    let total =
+    words.length + know;
+
+    if(total === 0){
+        total = 1;
+    }
+
+    let percent =
+    Math.round((know / total) * 100);
+
+    document.getElementById("progressText").innerHTML =
+    "Прогресс: " + percent + "%";
+
+    document.getElementById("progressBar").style.width =
+    percent + "%";
+}
+
+function updateCoins(){
+
+    let coinsText =
+    document.getElementById("coinsText");
+
+    let shopCoins =
+    document.getElementById("shopCoins");
+
+    if(coinsText){
+        coinsText.innerHTML = coins;
+    }
+
+    if(shopCoins){
+        shopCoins.innerHTML = coins;
+    }
+
+    localStorage.setItem(
+        "coins",
+        coins
+    );
+}
+
+function buyTheme(){
+
+    if(coins < 100){
+
+        alert("❌ Нужно 100 монет");
+        return;
+
+    }
+
+    coins -= 100;
+
+    updateCoins();
+
+    document.body.style.background =
+    "linear-gradient(180deg,#ff9800,#ff5722)";
+
+    localStorage.setItem(
+        "premiumTheme",
+        "true"
+    );
+
+    alert("🎨 Тема куплена!");
+
+}
+
+document.getElementById("knowCount").innerHTML =
+know;
+
+document.getElementById("dontKnowCount").innerHTML =
+dontKnow;
+
+updateProgress();
+
+let score =
+parseInt(localStorage.getItem("score")) || 0;
+let question = 1;
+let currentQuestion = 0;
+
+function showGrammar(topic) {
+
+    let content = "";
+
+   if (topic === "present") {
+
+content =
+
+"<h2>📚 Present Simple</h2>" +
+
+"<h3>🤔 Когда использовать?</h3>" +
+
+"<p>Представь, что ты рассказываешь про свою обычную жизнь.</p>" +
+
+"<p>Я хожу в школу.</p>" +
+
+"<p>Я пью чай утром.</p>" +
+
+"<p>Я играю вечером.</p>" +
+
+"<p>Это происходит регулярно.</p>" +
+
+"<p>👉 Для этого нужен Present Simple.</p>" +
+
+"<hr>" +
+
+"<h3>✅ Примеры</h3>" +
+
+"<p>I go to school every day.</p>" +
+
+"<p>Я хожу в школу каждый день.</p>" +
+
+"<p>She works every day.</p>" +
+
+"<p>Она работает каждый день.</p>" +
+
+"<p>They play football on Sundays.</p>" +
+
+"<p>Они играют в футбол по воскресеньям.</p>" +
+
+"<hr>" +
+
+"<h3>🔥 Подсказка</h3>" +
+
+"<p>Если есть слова:</p>" +
+
+"<p>always, usually, often, every day</p>" +
+
+"<p>то очень часто нужен Present Simple.</p>" +
+
+"<hr>" +
+
+"<h3>⚡ Важно</h3>" +
+
+"<p>После he / she / it добавляем S:</p>" +
+
+"<p>I work</p>" +
+
+"<p>She works</p>" +
+
+"<hr>" +
+
+"<h3>🎯 Тест</h3>" +
+
+"<p>She ___ every day.</p>" +
+
+"<button onclick='checkAnswer(true)'>works</button>" +
+
+"<button onclick='checkAnswer(false)'>work</button>" +
+
+"<button onclick='checkAnswer(false)'>working</button>";
+
+}
+}
+
+    if (topic === "past") {
+
+    content =
+
+    "<h2>Past Simple</h2>" +
+
+    "<p>Используется для действий в прошлом.</p>" +
+
+    "<p>I worked yesterday.</p>" +
+
+    "<p>She worked yesterday.</p>" +
+
+    "<h3>Тест</h3>" +
+
+    "<p>Yesterday I ___ to school.</p>" +
+
+    "<button onclick='checkAnswer(false)'>go</button>" +
+
+    "<button onclick='checkAnswer(true)'>went</button>" +
+
+    "<button onclick='checkAnswer(false)'>gone</button>";
+}
+
+    if (topic === "future") {
+
+    content =
+
+    "<h2>Future Simple</h2>" +
+
+    "<p>Используется для будущих действий.</p>" +
+
+    "<p>I will work tomorrow.</p>" +
+
+    "<p>She will work tomorrow.</p>" +
+
+    "<h3>Тест</h3>" +
+
+    "<p>I think it ___ tomorrow.</p>" +
+
+    "<button onclick='checkAnswer(false)'>rain</button>" +
+
+    "<button onclick='checkAnswer(false)'>rained</button>" +
+
+    "<button onclick='checkAnswer(true)'>will rain</button>";
+}
+
+    if (topic === "articles") {
+
+    content =
+
+    "<h2>Articles</h2>" +
+
+    "<p>a / an / the — артикли.</p>" +
+
+    "<p>I have a book.</p>" +
+
+    "<h3>Тест</h3>" +
+
+    "<p>I have ___ apple.</p>" +
+
+    "<button onclick='checkAnswer(false)'>a</button>" +
+
+    "<button onclick='checkAnswer(true)'>an</button>" +
+
+    "<button onclick='checkAnswer(false)'>the</button>";
+}
+
+if(topic === "continuous"){
+
+content =
+
+"<h2>Present Continuous</h2>" +
+
+"<p>Используется для действий, происходящих сейчас.</p>" +
+
+"<p>I am studying English now.</p>" +
+
+"<p>She is reading a book.</p>" +
+
+"<h3>Тест</h3>" +
+
+"<p>I ___ English now.</p>" +
+
+"<button onclick='checkAnswer(false)'>study</button>" +
+
+"<button onclick='checkAnswer(true)'>am studying</button>" +
+
+"<button onclick='checkAnswer(false)'>studied</button>";
+
+}
+
+if(topic === "perfect"){
+
+content =
+
+"<h2>Present Perfect</h2>" +
+
+"<p>Действие произошло и связано с настоящим.</p>" +
+
+"<p>I have finished my work.</p>" +
+
+"<p>She has visited London.</p>" +
+
+"<h3>Тест</h3>" +
+
+"<p>I ___ my homework.</p>" +
+
+"<button onclick='checkAnswer(true)'>have done</button>" +
+
+"<button onclick='checkAnswer(false)'>did</button>" +
+
+"<button onclick='checkAnswer(false)'>do</button>";
+
+}
+
+if(topic === "prepositions"){
+
+content =
+
+"<h2>Prepositions</h2>" +
+
+"<p>Предлоги места и времени.</p>" +
+
+"<p>The book is on the table.</p>" +
+
+"<p>I wake up at 7 o'clock.</p>" +
+
+"<h3>Тест</h3>" +
+
+"<p>The cat is ___ the table.</p>" +
+
+"<button onclick='checkAnswer(true)'>on</button>" +
+
+"<button onclick='checkAnswer(false)'>in</button>" +
+
+"<button onclick='checkAnswer(false)'>at</button>";
+
+}
+
+if(topic === "modal"){
+
+content =
+
+"<h2>Modal Verbs</h2>" +
+
+"<p>can, must, should и другие.</p>" +
+
+"<p>I can swim.</p>" +
+
+"<p>You should study.</p>" +
+
+"<h3>Тест</h3>" +
+
+"<p>You ___ wear a seat belt.</p>" +
+
+"<button onclick='checkAnswer(false)'>can</button>" +
+
+"<button onclick='checkAnswer(true)'>must</button>" +
+
+"<button onclick='checkAnswer(false)'>may</button>";
+
+}
+
+    document.getElementById("grammarBox").innerHTML = content;
+
+
+function checkAnswer(correct){
+
+    if(correct){
+
+        score++; addXP(10);
+
+        xp += 10;
+
+if(xp >= level * 100){
+
+level++;
+
+alert("🎉 Новый уровень: " + level);
+
+}
+
+localStorage.setItem("xp", xp);
+localStorage.setItem("level", level);
+
+updateGameStats();
+
+        localStorage.setItem("score", score);
+
+document.getElementById("scoreText").innerHTML =
+"🏆 Баллы: " + score;
+
+        document.getElementById("grammarBox").innerHTML +=
+        "<p>Правильно ✅ +1 балл</p>" +
+        "<p>Всего баллов: " + score + "</p>";
+
+    } else {
+
+        document.getElementById("grammarBox").innerHTML +=
+        "<p>Неправильно ❌ +0 баллов</p>" +
+        "<p>Всего баллов: " + score + "</p>";
+
+    }
+
+}
+
+function createLesson(topic){
+
+let lessonWords = [];
+
+if(topic=="travel"){
+
+lessonWords = [
+
+{english:"airport", russian:"аэропорт", example:"I am at the airport."},
+
+{english:"ticket", russian:"билет", example:"I bought a ticket."},
+
+{english:"hotel", russian:"отель", example:"The hotel is nice."},
+
+{english:"journey", russian:"путешествие", example:"The journey was long."},
+
+{english:"map", russian:"карта", example:"I use a map."},
+
+{english:"passport", russian:"паспорт", example:"My passport is new."},
+
+{english:"flight", russian:"рейс", example:"The flight is tomorrow."},
+
+{english:"country", russian:"страна", example:"This country is beautiful."},
+
+{english:"visit", russian:"посещать", example:"I want to visit London."},
+
+{english:"guide", russian:"гид", example:"The guide helps us."}
+
+];
+
+}
+
+lessonWords = [
+
+{
+english:"discover",
+russian:"открывать",
+example:"I want to discover new places."
+},
+
+{
+english:"prepare",
+russian:"готовить",
+example:"I prepare for the exam."
+},
+
+{
+english:"important",
+russian:"важный",
+example:"English is important."
+},
+
+{
+english:"experience",
+russian:"опыт",
+example:"It was a great experience."
+},
+
+{
+english:"choose",
+russian:"выбирать",
+example:"I choose this book."
+},
+
+{
+english:"remember",
+russian:"помнить",
+example:"I remember your name."
+},
+
+{
+english:"decide",
+russian:"решать",
+example:"I decide to learn English."
+},
+
+{
+english:"create",
+russian:"создавать",
+example:"I create a new project."
+},
+
+{
+english:"improve",
+russian:"улучшать",
+example:"I improve my skills."
+},
+
+{
+english:"travel",
+russian:"путешествовать",
+example:"I like to travel."
+}
+
+];
+
+words.push(...lessonWords);
+
+localStorage.setItem(
+"englishWords",
+JSON.stringify(words)
+);
+
+alert("🤖 Урок создан! Добавлено 10 слов");
+
+current = words.length - 10;
+
+document.getElementById("word").innerHTML =
+words[current].english;
+
+}
+
+function addWord() {
+
+    let english =
+    document.getElementById("newEnglish").value;
+
+    let russian =
+    document.getElementById("newRussian").value;
+
+    if(english === "" || russian === ""){
+        alert("Заполни оба поля");
+        return;
+    }
+
+    words.push({
+        english: english,
+        russian: russian
+    });
+
+    localStorage.setItem(
+        "englishWords",
+        JSON.stringify(words)
+    );
+
+    document.getElementById("newEnglish").value = "";
+    document.getElementById("newRussian").value = "";
+
+    alert("Слово добавлено!");
+
+document.querySelector('[onclick="knowWord()"]').disabled = false;
+document.querySelector('[onclick="dontKnowWord()"]').disabled = false;
+
+current = words.length - 1;
+
+document.getElementById("word").innerHTML =
+words[current].english;
+
+document.getElementById("translation").innerHTML = "";
+
+document.getElementById("scoreText").innerHTML =
+"🏆 Баллы: " + score;
+
+updateProgress();
+
+}
+
+function speakWord() {
+
+    let speech =
+    new SpeechSynthesisUtterance(
+        words[current].english
+    );
+
+    speech.lang = "en-US";
+
+    speech.rate = 0.9;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+    }else{
+        localStorage.setItem("theme","light");
+    }
+
+}
+
+if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+}
+
+function startQuiz(){
+
+    if(words.length < 3){
+        alert("Для викторины нужно минимум 3 слова");
+        return;
+    }
+
+    let word =
+    words[Math.floor(Math.random() * words.length)];
+
+    let variants = [];
+
+    for(let i = 0; i < words.length; i++){
+        variants.push(words[i].russian);
+    }
+
+    variants.sort(function(){
+        return Math.random() - 0.5;
+    });
+
+    variants = variants.slice(0,3);
+
+    if(variants.indexOf(word.russian) === -1){
+        variants[0] = word.russian;
+    }
+
+    variants.sort(function(){
+        return Math.random() - 0.5;
+    });
+
+    let html =
+    "<h3>" + word.english + "</h3>";
+
+   for(let i = 0; i < variants.length; i++){
+
+    html +=
+    "<button onclick=\"checkQuiz('" +
+    word.russian +
+    "','" +
+    variants[i] +
+    "')\">" +
+    variants[i] +
+    "</button>";
+
+}
+
+document.getElementById("quizBox").innerHTML =
+html;
+
+} 
+
+function checkQuiz(correct, answer){
+
+    if(correct === answer){
+
+        alert("Правильно ✅");
+
+    }else{
+
+        alert(
+            "Неправильно ❌\nПравильный ответ: " +
+            correct
+        );
+
+    }
+
+}
+
+let lessonQuizWords = [];
+let lessonQuestion = 0;
+let lessonScore = 0;
+
+function startLessonQuiz(){
+
+    lessonQuizWords = words.slice(-10);
+
+    lessonQuestion = 0;
+    lessonScore = 0;
+
+    showLessonQuestion();
+
+}
+
+function showLessonQuestion(){
+
+    if(lessonQuestion >= lessonQuizWords.length){
+
+        document.getElementById("lessonQuiz").innerHTML =
+        "<h2>Тест закончен 🎉</h2>" +
+        "<p>Результат: " +
+        lessonScore +
+        "/10</p>";
+
+        return;
+
+    }
+
+    let word = lessonQuizWords[lessonQuestion];
+
+    let html =
+
+    "<h3>" +
+    word.english +
+    "</h3>" +
+
+    "<p>Выбери перевод:</p>";
+
+    let answers = [];
+
+    answers.push(word.russian);
+
+    while(answers.length < 3){
+
+        let random =
+        words[Math.floor(Math.random()*words.length)];
+
+        if(!answers.includes(random.russian)){
+            answers.push(random.russian);
+        }
+
+    }
+
+    answers.sort(
+    ()=>Math.random()-0.5
+    );
+
+    for(let i=0;i<answers.length;i++){
+
+        html +=
+
+        "<button onclick=\"checkLessonAnswer('" +
+        word.russian +
+        "','" +
+        answers[i] +
+        "')\">" +
+
+        answers[i] +
+
+        "</button>";
+
+    }
+
+    document.getElementById("lessonQuiz").innerHTML =
+    html;
+
+}
+
+function checkLessonAnswer(correct,answer){
+
+    if(correct === answer){
+
+        lessonScore++; addXP(10);
+
+        alert("Правильно ✅");
+
+    }else{
+
+        alert(
+        "Неверно ❌ Правильно: " +
+        correct
+        );
+
+    }
+
+    lessonQuestion++;
+
+    showLessonQuestion();
+
+}
+
+function repeatHardWords(){
+
+    if(hardWords.length === 0){
+        alert("Трудных слов пока нет");
+        return;
+    }
+
+    words = hardWords.slice();
+
+    current = 0;
+
+    document.getElementById("word").innerHTML =
+    words[current].english;
+
+    document.getElementById("translation").innerHTML =
+    "";
+
+    alert(
+        "Загружено " +
+        hardWords.length +
+        " трудных слов"
+    );
+}
+
+function clearHardWords() {
+
+    hardWords = [];
+
+    localStorage.removeItem("hardWords");
+
+    document.getElementById("hardWordsCount").innerHTML = "0";
+
+    alert("Трудные слова очищены");
+}
+
+function resetProgress(){
+
+    localStorage.removeItem("know");
+    localStorage.removeItem("dontKnow");
+    localStorage.removeItem("hardWords");
+    localStorage.removeItem("learnedWords");
+    localStorage.removeItem("score");
+
+    know = 0;
+    dontKnow = 0;
+    hardWords = [];
+    learnedWords = [];
+    score = 0;
+
+    document.getElementById("knowCount").innerHTML = "0";
+    document.getElementById("dontKnowCount").innerHTML = "0";
+    document.getElementById("hardWordsCount").innerHTML = "0";
+    document.getElementById("scoreText").innerHTML =
+    "🏆 Баллы: 0";
+
+    updateProgress();
+
+    alert("Прогресс сброшен");
+}
+
+function startPresentSimpleQuiz(){
+
+startGrammarQuiz([
+
+{
+question:"She ___ every day.",
+answers:["work","works","working"],
+correct:1
+},
+
+{
+question:"I ___ coffee every morning.",
+answers:["drink","drinks","drinking"],
+correct:0
+},
+
+{
+question:"He ___ in London.",
+answers:["live","lives","living"],
+correct:1
+},
+
+{
+question:"They ___ football on Sundays.",
+answers:["play","plays","playing"],
+correct:0
+},
+
+{
+question:"My friend ___ English.",
+answers:["study","studies","studying"],
+correct:1
+}
+
+]);
+
+}
+
+function showGrammarQuestion(){
+
+    if(grammarIndex >= grammarQuestions.length){
+
+        document.getElementById("grammarBox").innerHTML =
+
+        "<h2>🎉 Тест завершён</h2>" +
+
+        "<p>Молодец!</p>";
+
+        return;
+
+    }
+
+    let q = grammarQuestions[grammarIndex];
+
+    let html =
+
+    "<h3>" + q.question + "</h3>";
+
+    for(let i=0;i<q.answers.length;i++){
+
+        html +=
+
+        "<button onclick=\"checkGrammarQuiz(" +
+
+        i +
+
+        ")\">" +
+
+        q.answers[i] +
+
+        "</button>";
+
+    }
+
+    document.getElementById("grammarBox").innerHTML =
+    html;
+
+}
+
+function checkGrammarQuiz(answer){
+
+    let q = grammarQuestions[grammarIndex];
+
+    if(answer === q.correct){
+
+        alert("Правильно ✅");
+
+    }else{
+
+        alert("Неправильно ❌");
+
+    }
+
+    grammarIndex++;
+
+    showGrammarQuestion();
+
+}
+
+function openTab(tab){
+    document.getElementById("wordsSection").style.display="none";
+    document.getElementById("grammarSection").style.display="none";
+    document.getElementById("quizSection").style.display="none";
+    document.getElementById("statsSection").style.display="none";
+    document.getElementById("achievementsSection").style.display="none";
+    document.getElementById("shopSection").style.display="none";
+
+    if(tab=="words"){
+        document.getElementById("wordsSection").style.display="block";
+    }
+    if(tab=="grammar"){
+        document.getElementById("grammarSection").style.display="block";
+    }
+    if(tab=="quiz"){
+        document.getElementById("quizSection").style.display="block";
+    }
+    if(tab=="stats"){
+        document.getElementById("statsSection").style.display="block";
+        updateStats();
+    }
+    if(tab=="achievements"){
+        document.getElementById("achievementsSection").style.display="block";
+        updateAchievements();
+    }
+    if(tab=="shop"){
+        document.getElementById("shopSection").style.display="block";
+        updateCoins();
+    }
+}
+
+if(tab=="achievements"){
+
+document.getElementById("achievementsSection").style.display="block";
+
+updateAchievements();
+
+}
+
+if(tab=="shop"){
+
+document.getElementById("shopSection")
+.style.display="block";
+
+updateCoins();
+
+}
+
+function startGrammarQuiz(questions){
+
+    grammarQuestions = questions;
+
+    grammarIndex = 0;
+
+    showGrammarQuestion();
+
+}
+
+
+openTab("words");
+
+updateGameStats();
+
+checkDailyStreak();
+
+function updateStats(){
+
+document.getElementById("totalStats").innerHTML =
+words.length + learnedWords.length;
+
+document.getElementById("learnedStats").innerHTML =
+learnedWords.length;
+
+document.getElementById("hardStats").innerHTML =
+hardWords.length;
+
+document.getElementById("knowStats").innerHTML =
+know;
+
+document.getElementById("dontStats").innerHTML =
+dontKnow;
+
+}
+
+let currentLesson = 0;
+let lessonList = [];
+
+function showLesson(){
+
+    lessonList = words.slice(-10);
+
+    currentLesson = 0;
+
+    showLessonWord();
+
+}
+
+function showLessonWord(){
+
+    if(lessonList.length === 0){
+        alert("Сначала создай урок 🤖");
+        return;
+    }
+
+    let word = lessonList[currentLesson];
+
+    document.getElementById("lessonCard").innerHTML =
+
+    "<div class='card'>" +
+
+    "<h2>📘 Урок</h2>" +
+
+    "<h1>" + word.english + "</h1>" +
+
+    "<h3>" + word.russian + "</h3>" +
+
+    "<p>Пример:</p>" +
+
+    "<p>" + (word.example || "Пример скоро будет") + "</p>" +
+
+    "<p>" + (currentLesson + 1) + "/10</p>" +
+
+    "</div>";
+
+}
+
+function prevLesson(){
+
+    if(currentLesson > 0){
+
+        currentLesson--;
+
+        showLessonWord();
+
+    }
+
+}
+
+function nextLesson(){
+
+    if(currentLesson < lessonList.length-1){
+
+        currentLesson++;
+
+        showLessonWord();
+
+    }
+
+}
+
+function updateGameStats(){
+    let level = Math.floor(xp/100)+1;
+    let a=document.getElementById("xpText");
+    let b=document.getElementById("levelText");
+    let c=document.getElementById("streakText");
+    if(a) a.innerHTML="⚡ XP: "+xp;
+    if(b) b.innerHTML="⭐ Уровень: "+level;
+    if(c) c.innerHTML="🔥 Серия: "+streak+" дней";
+}
+
+let percent=(xp%(level*100))
+            /(level*100)*100;
+
+let fill=document.getElementById("xpFill");
+
+if(fill){
+    fill.style.width=percent+"%";
+}
+
+updateGameStats();
+
+updateCoins();
+
+if(
+localStorage.getItem("premiumTheme")
+==="true"
+){
+
+document.body.style.background =
+"linear-gradient(180deg,#ff9800,#ff5722)";
+
+}
+
+function addXP(amount){
+
+    xp += amount;
+
+    while(xp >= 100){
+
+        xp -= 100;
+
+        level++;
+
+        alert(
+        "🎉 Новый уровень! " +
+        level
+        );
+
+    }
+
+    localStorage.setItem("xp", xp);
+    localStorage.setItem("level", level);
+
+    updateLevel();
+}
+
+function updateLevel(){
+
+    document.getElementById("levelText").innerHTML =
+    "⭐ Уровень: " + level;
+
+    document.getElementById("xpText").innerHTML =
+    "⚡ XP: " + xp + " / 100";
+}
+
+updateLevel();
+
+function updateStreak(){
+
+    let today =
+    new Date().toDateString();
+
+    if(lastVisit === ""){
+
+        streak = 1;
+
+    }else{
+
+        let last =
+        new Date(lastVisit);
+
+        let now =
+        new Date(today);
+
+        let diff =
+        Math.floor(
+            (now-last)/(1000*60*60*24)
+        );
+
+        if(diff === 1){
+
+            streak++;
+
+        }else if(diff > 1){
+
+            streak = 1;
+
+        }
+
+    }
+
+    lastVisit = today;
+
+    localStorage.setItem(
+        "streak",
+        streak
+    );
+
+    localStorage.setItem(
+        "lastVisit",
+        lastVisit
+    );
+
+    document.getElementById(
+        "streakText"
+    ).innerHTML =
+    "🔥 Серия: " + streak + " дней";
+}
+
+updateStreak();
+
+function updateGameStats(){
+
+document.getElementById("xpText").innerHTML = xp;
+
+document.getElementById("levelText").innerHTML = level;
+
+document.getElementById("streakText").innerHTML = streak;
+
+}
+
+function checkDailyStreak(){
+
+let today =
+new Date().toDateString();
+
+if(lastVisit !== today){
+
+streak++;
+
+localStorage.setItem(
+"streak",
+streak
+);
+
+localStorage.setItem(
+"lastVisit",
+today
+);
+
+}
+
+updateGameStats();
+
+}
+
+function updateAchievements(){
+
+let html = "";
+
+if(know >= 10){
+html += "🥉 Первые 10 слов<br>";
+}
+
+if(know >= 50){
+html += "🥈 50 слов изучено<br>";
+}
+
+if(know >= 100){
+html += "🥇 100 слов изучено<br>";
+}
+
+if(xp >= 500){
+html += "⚡ 500 XP<br>";
+}
+
+if(xp >= 1000){
+html += "🔥 1000 XP<br>";
+}
+
+if(streak >= 7){
+html += "📅 Серия 7 дней<br>";
+}
+
+if(streak >= 30){
+html += "👑 Серия 30 дней<br>";
+}
+
+if(coins >= 100){
+html += "💰 Богач<br>";
+}
+
+if(html === ""){
+html = "🔒 Пока нет достижений";
+}
+
+let box =
+document.getElementById("achievementsList");
+
+if(box){
+box.innerHTML = html;
+}
+
+}
+
+updateAchievements();
+
+</script>
+
+</body>
+</html>
